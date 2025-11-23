@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TinyLink — Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+    <header class="bg-white shadow">
+      <div class="max-w-6xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <h1 class="text-xl font-bold">TinyLink</h1>
+        <nav class="text-lg font-semibold text-gray-600">
+          <a href="/" class="mr-4">Dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4">
+      <section class="bg-gray-100 rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-medium mb-4">Create Short Link</h2>
+        <form id="create-form" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-medium mb-1">Long URL</label>
+            <input id="url" class="w-full rounded border-gray-600 shadow-sm" placeholder="https://example.com/very/long/path" />
+            <p id="url-error" class="text-red-600 text-sm mt-1 hidden"></p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Custom code (optional)</label>
+            <input id="code" class="w-full rounded border-gray-600 shadow-sm" placeholder="6-8 chars (A-Za-z0-9)" />
+            <p id="code-error" class="text-red-600 text-sm mt-1 hidden"></p>
+          </div>
+          <div class="sm:col-span-3 flex items-center gap-3">
+            <button id="submit" class="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-60">Create</button>
+            <p id="create-success" class="text-green-600 hidden">Created! <span id="created-link"></span></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-medium">Links</h2>
+          <div class="flex items-center gap-2">
+            <input id="search" class="rounded border-gray-300 px-2 py-1" placeholder="Search code or URL" />
+            <select id="sort" class="rounded border-gray-300 px-2 py-1">
+              <option value="created_desc">Newest</option>
+              <option value="clicks_desc">Most Clicks</option>
+              <option value="code_asc">Code A-Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="loading" class="text-center py-8">Loading…</div>
+        <div id="empty" class="text-center py-8 hidden">No links yet.</div>
+
+        <div class="overflow-x-auto">
+          <table id="table" class="min-w-full text-sm hidden">
+            <thead class="bg-gray-50"><tr>
+              <th class="px-3 py-2 text-left">Code</th>
+              <th class="px-3 py-2 text-left">Target URL</th>
+              <th class="px-3 py-2 text-left">Clicks</th>
+              <th class="px-3 py-2 text-left">Last Clicked</th>
+              <th class="px-3 py-2 text-left">Actions</th>
+            </tr></thead>
+            <tbody id="tbody" class="divide-y"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center py-6 text-sm text-gray-500">
+      Built with ❤️ Manikumar <span id="TinyLink"></span>
+    </footer>
+
+    <script src="/app-new.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TinyLink — Stats</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+    <header class="bg-white shadow">
+      <div class="max-w-4xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <h1 class="text-xl font-semibold">TinyLink</h1>
+        <nav class="text-sm text-gray-600">
+          <a href="/">Dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4">
+      <section class="bg-white rounded-lg shadow p-6">
+        <div id="state" class="min-h-[120px]">Loading…</div>
+      </section>
+    </main>
+
+    <script>
+      async function load() {
+        const parts = location.pathname.split('/');
+        const code = parts[2];
+        const el = document.getElementById('state');
+        try {
+          const res = await fetch(`/api/links/${code}`);
+          if (res.status === 404) {
+            el.innerHTML = '<p class="text-red-600">Not found</p>';
+            return;
+          }
+          const j = await res.json();
+          el.innerHTML = `
+            <h2 class="text-lg font-medium mb-2">Stats for <span class="font-mono">${j.code}</span></h2>
+            <p class="mb-2"><strong>Target:</strong> <a class="text-blue-600 truncate inline-block max-w-full" href="${j.url}">${j.url}</a></p>
+            <p class="mb-1"><strong>Clicks:</strong> ${j.clicks}</p>
+            <p class="mb-1"><strong>Last clicked:</strong> ${j.last_clicked || '—'}</p>
+            <p class="mb-1"><strong>Created:</strong> ${j.created_at}</p>
+            <div class="mt-4"><a class="text-sm text-blue-600" href="/${j.code}">Visit redirect</a></div>
+          `;
+        } catch (err) {
+          el.innerHTML = '<p class="text-red-600">Error loading stats</p>';
+        }
+      }
+      load();
+    </script>
+  </body>
+</html>

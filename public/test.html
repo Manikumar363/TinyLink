@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Debug Test</title></head>
+<body>
+<h1>API Test</h1>
+<button onclick="testAPI()">Test API</button>
+<pre id="result"></pre>
+<script>
+async function testAPI() {
+  const result = document.getElementById('result');
+  try {
+    result.textContent = 'Fetching...';
+    const res = await fetch('/api/links');
+    const data = await res.json();
+    result.textContent = JSON.stringify(data, null, 2);
+    console.log('Success:', data);
+  } catch (err) {
+    result.textContent = 'Error: ' + err.message;
+    console.error('Error:', err);
+  }
+}
+testAPI();
+</script>
+</body>
+</html>
